@@ -1,0 +1,10 @@
+/* ============================================================
+   App.css — global entry point
+   Component styles live alongside each component:
+
+   pages/VideoEditorPage.css  — page shell, CRT overlays
+   components/MainContent.css — layout, header, footer
+   components/VideoMonitor.css — monitor screen & no-signal
+   components/VideoTimeline.css — trim sliders
+   components/ControlPanel.css — buttons, library, tape cards
+   ============================================================ */

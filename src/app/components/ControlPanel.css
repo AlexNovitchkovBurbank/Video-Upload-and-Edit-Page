@@ -1,0 +1,189 @@
+/* ============================================================
+   CONTROL PANEL
+   Panel container, mode buttons (upload/trim/join),
+   video library, tape cards, and button pulse keyframes
+   ============================================================ */
+
+/* --- Panel container --- */
+
+.control-panel {
+  background: linear-gradient(to bottom, #1a1a2e, #0f0f1e);
+  padding: 2rem;
+  border-radius: 0.5rem;
+  border: 4px solid rgba(255, 107, 0, 0.4);
+  box-shadow: 0 0 30px rgba(255, 107, 0, 0.3);
+}
+
+.control-panel__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .control-panel__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --- Base control button --- */
+
+.control-btn {
+  position: relative;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  border-width: 4px;
+  border-style: solid;
+  color: #000;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  text-align: center;
+}
+
+.control-btn:hover  { transform: scale(1.05); }
+.control-btn:active { transform: scale(0.95); }
+
+/* Upload — green */
+.control-btn--upload {
+  background: linear-gradient(135deg, #00ff41, #00cc33);
+  border-color: #00ff41;
+  box-shadow: 0 8px 0 #006622, 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.control-btn--upload:hover {
+  box-shadow: 0 8px 0 #006622, 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 255, 65, 0.6);
+}
+
+.control-btn--upload.control-btn--active {
+  animation: pulse-upload 2s ease-in-out infinite;
+}
+
+/* Trim — orange */
+.control-btn--trim {
+  background: linear-gradient(135deg, #ff6b00, #cc5500);
+  border-color: #ff6b00;
+  box-shadow: 0 8px 0 #994400, 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.control-btn--trim:hover {
+  box-shadow: 0 8px 0 #994400, 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 107, 0, 0.6);
+}
+
+.control-btn--trim.control-btn--active {
+  animation: pulse-trim 2s ease-in-out infinite;
+}
+
+/* Join — magenta */
+.control-btn--join {
+  background: linear-gradient(135deg, #ff00ff, #cc00cc);
+  border-color: #ff00ff;
+  box-shadow: 0 8px 0 #880088, 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.control-btn--join:hover {
+  box-shadow: 0 8px 0 #880088, 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 0, 255, 0.6);
+}
+
+.control-btn--join.control-btn--active {
+  animation: pulse-join 2s ease-in-out infinite;
+}
+
+/* Button internals */
+.control-btn__icon {
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  justify-content: center;
+}
+
+.control-btn__label {
+  font-size: 1.875rem;
+  letter-spacing: 0.05em;
+}
+
+.control-btn__sublabel {
+  font-size: 1.25rem;
+  opacity: 0.7;
+  margin-top: 0.25rem;
+}
+
+/* --- Video library --- */
+
+.video-library {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid rgba(0, 255, 65, 0.3);
+}
+
+.video-library__header {
+  color: #00ff41;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.video-library__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .video-library__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* --- Tape cards --- */
+
+.tape-card {
+  padding: 1rem;
+  border-radius: 0.375rem;
+  border: 2px solid rgba(255, 107, 0, 0.4);
+  background-color: #1a1a2e;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+  text-align: left;
+}
+
+.tape-card:hover {
+  border-color: #ff6b00;
+}
+
+.tape-card--active {
+  background-color: rgba(0, 255, 65, 0.2);
+  border-color: #00ff41;
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.4);
+}
+
+.tape-card__title {
+  color: #00ff41;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.tape-card__filename {
+  color: rgba(255, 107, 0, 0.8);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* --- Button pulse keyframes --- */
+
+@keyframes pulse-upload {
+  0%,  100% { box-shadow: 0 8px 0 #006622, 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 255, 65, 0.5); }
+  50%        { box-shadow: 0 8px 0 #006622, 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 255, 65, 0.8); }
+}
+
+@keyframes pulse-trim {
+  0%,  100% { box-shadow: 0 8px 0 #994400, 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 107, 0, 0.5); }
+  50%        { box-shadow: 0 8px 0 #994400, 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 107, 0, 0.8); }
+}
+
+@keyframes pulse-join {
+  0%,  100% { box-shadow: 0 8px 0 #880088, 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 0, 255, 0.5); }
+  50%        { box-shadow: 0 8px 0 #880088, 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 0, 255, 0.8); }
+}
